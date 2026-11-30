@@ -1,1 +1,426 @@
-PLACEHOLDER
+<!doctype html><html><head><meta charset=utf8><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Manjunatha P</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Pixelify+Sans:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+
+
+<div id="loader" role="status" aria-live="polite"><div class="loader-box"><div class="loader-title">Loading terrain...</div><div class="loader-bar"><i></i></div><div class="mcu-load-pct" id="mcuLoadPct" aria-hidden="true">0%</div><p id="loaderTip"></p></div></div>
+<div class="bg-grid" aria-hidden="true"></div>
+<canvas class="mcu-sky" id="mcuSky" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 2h16a2 2 0 012 2v16a2 2 0 01-2 2H4a2 2 0 01-2-2V4a2 2 0 012-2zM6.2 10.5h2.6V18H6.2zM7.5 6.4a1.6 1.6 0 110 3.2 1.6 1.6 0 010-3.2zM11 10.5h2.5v1.1c.5-.8 1.4-1.3 2.6-1.3 2.1 0 3 1.3 3 3.5V18h-2.6v-3.8c0-1.1-.4-1.8-1.4-1.8s-1.5.7-1.5 1.8V18H11z"/></symbol>
+  <symbol id="i-grass" viewBox="0 0 16 16"><path fill="#8a5f3a" d="M1 6h14v8H1z"/><path fill="#5d9a38" d="M1 2h14v4H1z"/><path fill="#8bc34a" d="M1 2h14v1H1z"/><path fill="#a77a4c" d="M3 8h3v2H3zm6 3h4v2H9z"/><path fill="#4d8530" d="M2 6h2v2H2zm6 0h2v1H8zm5 0h1v2h-1z"/></symbol>
+  <symbol id="i-diamond" viewBox="0 0 16 16"><path fill="#2bb5b0" d="M5 2h6v1H5zM4 3h8v1H4zM3 4h10v1H3zM2 5h12v1H2zM3 6h10v1H3zM4 7h8v1H4zM5 8h6v1H5zM6 9h4v1H6zM7 10h2v1H7z"/><path fill="#b8fff6" d="M5 2h3v1H5zM4 3h3v1H4zM3 4h2v1H3zM2 5h2v1H2z"/><path fill="#16808a" d="M10 5h4v1h-1v1h-1v1h-1v1H9v1H8z"/></symbol>
+  <symbol id="i-brick" viewBox="0 0 16 16"><path fill="#a94a35" d="M1 3h14v10H1z"/><path fill="#e3d3c3" d="M1 6h14v1H1zM1 9h14v1H1zM1 12h14v1H1zM5 3h1v3H5zM11 3h1v3h-1zM3 7h1v2H3zM8 7h1v2H8zM13 7h1v2h-1zM5 10h1v2H5zM11 10h1v2h-1z"/><path fill="#c9644a" d="M2 4h2v1H2zM7 4h3v1H7z"/></symbol>
+  <symbol id="i-table" viewBox="0 0 16 16"><path fill="#9a6b3a" d="M1 3h14v11H1z"/><path fill="#c79a5e" d="M1 3h14v3H1z"/><path fill="#4a2f1a" d="M3 4h2v1H3zm4 0h2v1H7zm4 0h2v1h-2z"/><path fill="#6e4a28" d="M2 8h5v5H2zm7 0h5v5H9z"/><path fill="#d8d8d8" d="M3 9h3v1H3z"/></symbol>
+  <symbol id="i-emerald" viewBox="0 0 16 16"><path fill="#17b25d" d="M6 2h4v1H6zM4 3h8v1H4zM3 4h10v7H3zM4 11h8v1H4zM6 12h4v1H6z"/><path fill="#7bf0a6" d="M6 2h3v1H6zM4 3h3v1H4zM3 4h2v3H3z"/><path fill="#0c7a3e" d="M9 8h4v3H9zM8 11h4v1H8z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 16 16"><path fill="#ffffff" d="M2 3h12v8H9l-3 3v-3H2z"/><path fill="#8b8b8b" d="M2 10h4v1h3v-1h5v1H9l-3 3v-3H2z"/><path fill="#444" d="M4 5h8v1H4zm0 2h6v1H4z"/></symbol>
+</svg>
+<a class="skip" href="#projects">Skip to projects</a>
+
+<header>
+  <nav class="wrap" aria-label="Main navigation">
+    <a class="brand" href="#home" aria-label="Manjunatha P, back to top">
+      <span class="grass-logo" aria-hidden="true"></span>
+      <span>manjunatha<b>.p</b></span>
+    </a>
+    <div class="links">
+      <a class="nav-link" href="#projects">Creations</a>
+      <a class="nav-link" href="#workbench">Workbench</a>
+      <a class="nav-link" href="#about">Inventory</a>
+      <a class="nav-link" href="#quests">Quests</a>
+      <a class="nav-link" href="#contact">Contact</a>
+    </div>
+    <button class="world-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Sound is off. Turn sound on">🔇</button>
+    <button class="world-toggle" id="worldToggle" type="button" aria-pressed="false">☾ Night</button>
+      <span class="mcu-level" id="mcuLevel" aria-hidden="true">LV 0</span>
+  </nav>
+  <div class="xp" aria-hidden="true"><i id="xpFill"></i></div>
+</header>
+
+<main id="home">
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-copy reveal">
+        <div class="eyebrow"><span class="status"></span> 7th sem CSE · Open to opportunities</div>
+        <h1>Building systems.<br>Breaking <em>systems</em>.<br>Understanding systems.</h1><span class="mcu-splash" id="mcuSplash" aria-hidden="true"></span>
+        <p>I'm Manjunatha, a computer science undergraduate building security-focused applications, ML-assisted detection systems, and backend services. Welcome to my corner of the Overworld.</p>
+        <div class="actions">
+          <a class="button" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#contact">Get in touch</a>
+        </div>
+        <div class="coordinates">
+          <span>LOC: MYSORE, KARNATAKA</span>
+          <span>BIOME: CYBERSECURITY</span>
+        </div>
+      </div>
+
+      <div class="world reveal reveal-delay">
+        <div class="world-top">
+          <span>MY_LITTLE_WORLD.exe</span>
+          <span>● LIVE</span>
+        </div>
+        <div class="scene" id="scene">
+          <canvas id="worldCanvas" width="320" height="336" role="img" aria-label="Animated Minecraft-inspired pixel world with a daylight bee, torchlit zombie-villager cave, and a Creeper chasing the explorer, causing a brief damage flash before the ground regenerates"></canvas>
+          <div class="scene-hud" id="sceneHud">OVERWORLD / DAY 01</div>
+        </div>
+        <div class="scene-controls">
+          <span>Tap to walk, meet the mobs, enter the cabin or step through the portal. Watch out for Creepers!</span>
+          <button class="mini-button" id="visitCabin" type="button">Visit the cabin</button>
+        </div>
+        <div class="world-note">✦ Built in creative mode</div>
+      </div>
+    </div>
+
+    <div class="ticker" aria-label="Highlights">
+      <span><b>B.E.</b> COMPUTER SCIENCE, 2023–2027</span>
+      <span><b>250+</b> LEETCODE PROBLEMS</span>
+      <span><b>2</b> MERGED OPEN SOURCE PRS</span>
+    </div>
+    <div class="mcu-grass" aria-hidden="true"></div>
+
+    <section id="projects" aria-labelledby="projectsTitle">
+      <div class="section-title">
+        <div>
+          <div class="section-kicker">The crafting table</div>
+          <h2 id="projectsTitle">Selected creations<span class="dot">.</span></h2>
+        </div>
+        <span>3 items in this chest</span>
+      </div>
+
+      <div class="projects">
+        <button class="project" type="button" data-project="0" aria-haspopup="dialog">
+          <div class="project-art art-three">
+            <span class="slot-label">ITEM_001</span>
+            <svg viewBox="0 0 64 64" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="#594270" d="M14 4h36v56H14z"/>
+              <path fill="#34283d" d="M18 8h28v48H18z"/>
+              <path fill="#9b71d1" d="M22 12h20v40H22z"/>
+              <path fill="#c398f3" d="M26 16h12v8H26zm-4 16h12v12H22z"/>
+              <path fill="#7042a4" d="M34 24h8v16h-8zm-8 20h16v8H26z"/>
+              <path fill="#e3c3ff" d="M6 17h4v4H6zm47 18h5v5h-5zM8 45h4v4H8z"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">AI SECURITY · 2026</div>
+            <h3>KJNLAE</h3>
+            <p class="sub">Prompt-injection scanner and authorization gateway</p>
+            <p class="blurb">A DistilBERT classifier that detects prompt injection offline on a CPU, wrapped in a Python SDK, CLI, API, and dashboard.</p>
+            <div class="project-footer"><span>DistilBERT / PyTorch / FastAPI / React</span><span>Inspect ↗</span></div>
+          </div>
+        </button>
+
+        <button class="project" type="button" data-project="1" aria-haspopup="dialog">
+          <div class="project-art art-two">
+            <span class="slot-label">ITEM_002</span>
+            <svg viewBox="0 0 64 64" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="#507b99" d="M18 8h28v8h8v22h-8v8h-8v8H26v-8h-8v-8h-8V16h8z"/>
+              <path fill="#86e4df" d="M20 10h24v8h8v16h-8v8h-8v8h-8v-8h-8v-8h-8V18h8z"/>
+              <path fill="#c6fff1" d="M20 10h12v8H20zm-8 8h8v16h-8z"/>
+              <path fill="#48a7af" d="M32 18h12v16H32zm-8 16h12v8H24z"/>
+              <path fill="#e1ffff" d="M44 4h4v4h4v4h-4v4h-4v-4h-4V8h4z"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">NETWORK SECURITY · 2026</div>
+            <h3>TRAPSIG</h3>
+            <p class="sub">IoT honeypot and intrusion analysis</p>
+            <p class="blurb">A Raspberry Pi honeypot lab with deception services, centralized logging, and explainable intrusion rules.</p>
+            <div class="project-footer"><span>Raspberry Pi / Docker / ELK / FastAPI / Next.js</span><span>Inspect ↗</span></div>
+          </div>
+        </button>
+
+        <button class="project" type="button" data-project="2" aria-haspopup="dialog">
+          <div class="project-art">
+            <span class="slot-label">ITEM_003</span>
+            <svg viewBox="0 0 64 64" aria-hidden="true" shape-rendering="crispEdges">
+              <path fill="#53794b" d="M8 16h48v36H8z"/>
+              <path fill="#83bc63" d="M8 12h48v10H8z"/>
+              <path fill="#b4e486" d="M8 12h48v4H8z"/>
+              <path fill="#694a31" d="M8 26h48v26H8z"/>
+              <path fill="#926641" d="M12 30h10v8H12zm22 10h12v8H34zm8-12h10v6H42z"/>
+              <path fill="#598c3d" d="M12 22h8v9h-8zm16 0h8v6h-8zm17 0h7v12h-7z"/>
+              <path fill="#b9ed8b" d="M22 6h5v6h-5zm14-3h5v9h-5z"/>
+            </svg>
+          </div>
+          <div class="project-body">
+            <div class="project-meta">FULL STACK · 2026</div>
+            <h3>LUMEN V3</h3>
+            <p class="sub">Private metasearch engine</p>
+            <p class="blurb">A self-hosted app that queries public sources at once, then normalizes, deduplicates, and ranks results with explainable heuristics.</p>
+            <div class="project-footer"><span>Next.js / FastAPI / Python / Docker</span><span>Inspect ↗</span></div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <section id="workbench" aria-labelledby="workbenchTitle">
+      <div class="section-title">
+        <div>
+          <div class="section-kicker">Open source and stack</div>
+          <h2 id="workbenchTitle">Fresh from the workbench<span class="dot">.</span></h2>
+        </div>
+        <span>2 merged pull requests</span>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <div class="panel-title"><span>Open source contributions</span><span>both merged, 2026</span></div>
+          <div class="contribs">
+            <div class="contrib">
+              <div class="contrib-top"><span class="pill">MERGED</span><span>PR #1744 · reviewed</span></div>
+              <h3>Django Ninja</h3>
+              <p>Wrote guidance on permission checks and the built-in helpers for the official authentication documentation.</p>
+            </div>
+            <div class="contrib">
+              <div class="contrib-top"><span class="pill">MERGED</span><span>PR #465 · reviewed</span></div>
+              <h3>Blade</h3>
+              <p>Redesigned the pull request template into clearer description, issue, change, and testing sections.</p>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span>Stack map</span><span>from my project list</span></div>
+          <div class="matrix" id="matrix" role="table" aria-label="Which technologies each project uses"></div>
+          <div class="matrix-total" id="matrixTotal"></div>
+        </div>
+      </div>
+
+      <div class="github-calendar" id="githubActivity" aria-labelledby="githubActivityTitle">
+        <div class="github-calendar-top">
+          <h3 id="githubActivityTitle"><svg viewBox="0 0 16 16" aria-hidden="true"><use href="#i-grass"/></svg>GitHub activity</h3>
+          <span class="github-live">LIVE · LAST 12 MONTHS</span>
+        </div>
+        <p class="github-activity-status" id="githubActivityStatus" role="status" aria-live="polite">Loading GitHub activity…</p>
+        <button id="githubRetry" type="button" class="github-retry" hidden>Try again</button>
+        <div class="github-chart-scroll" id="githubChartScroll">
+          <div class="github-chart">
+            <div class="github-weekdays" aria-hidden="true"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div>
+            <div>
+              <div id="githubMonths" class="github-months" aria-hidden="true"></div>
+              <div id="githubHeatmap" class="github-heatmap" role="group" aria-label="Daily GitHub contributions during the past year"></div>
+            </div>
+          </div>
+        </div>
+        <div class="github-calendar-foot">
+          <p id="githubDayInfo" aria-live="polite">Focus or tap a square for that day's activity.</p>
+          <span class="github-legend" aria-label="Contribution intensity, less to more">Less <i></i><i></i><i></i><i></i><i></i> More</span>
+          <a href="https://github.com/namelessweakl1ng?tab=overview" target="_blank" rel="noopener noreferrer">View GitHub ↗</a>
+        </div>
+        <noscript><p>Enable JavaScript to view the live contribution calendar.</p></noscript>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="aboutTitle">
+      <div class="section-title">
+        <div>
+          <div class="section-kicker">Meet the player</div>
+          <h2 id="aboutTitle">A curious mind. A full inventory.</h2>
+        </div>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <div class="about-heading">
+            <svg class="avatar" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect x="4" y="0" width="8" height="1" fill="#16110f"/><rect x="3" y="1" width="10" height="1" fill="#16110f"/><rect x="2" y="2" width="12" height="1" fill="#16110f"/><rect x="3" y="3" width="10" height="1" fill="#16110f"/><rect x="3" y="4" width="1" height="1" fill="#16110f"/><rect x="4" y="4" width="8" height="1" fill="#a86f4c"/><rect x="12" y="4" width="1" height="1" fill="#16110f"/><rect x="4" y="5" width="1" height="1" fill="#a86f4c"/><rect x="5" y="5" width="2" height="1" fill="#16110f"/><rect x="7" y="5" width="2" height="1" fill="#a86f4c"/><rect x="9" y="5" width="2" height="1" fill="#16110f"/><rect x="11" y="5" width="1" height="1" fill="#a86f4c"/><rect x="4" y="6" width="1" height="1" fill="#a86f4c"/><rect x="5" y="6" width="1" height="1" fill="#f0ebe2"/><rect x="6" y="6" width="1" height="1" fill="#1a0f0a"/><rect x="7" y="6" width="2" height="1" fill="#a86f4c"/><rect x="9" y="6" width="1" height="1" fill="#f0ebe2"/><rect x="10" y="6" width="1" height="1" fill="#1a0f0a"/><rect x="11" y="6" width="1" height="1" fill="#a86f4c"/><rect x="3" y="7" width="9" height="1" fill="#a86f4c"/><rect x="12" y="7" width="1" height="1" fill="#e8e8f0"/><rect x="4" y="8" width="3" height="1" fill="#a86f4c"/><rect x="7" y="8" width="2" height="1" fill="#8d5a3b"/><rect x="9" y="8" width="3" height="1" fill="#a86f4c"/><rect x="4" y="9" width="8" height="1" fill="#a86f4c"/><rect x="5" y="10" width="2" height="1" fill="#a86f4c"/><rect x="7" y="10" width="2" height="1" fill="#6a3f2f"/><rect x="9" y="10" width="2" height="1" fill="#a86f4c"/><rect x="6" y="11" width="1" height="1" fill="#8d5a3b"/><rect x="7" y="11" width="2" height="1" fill="#a86f4c"/><rect x="9" y="11" width="1" height="1" fill="#8d5a3b"/><rect x="5" y="12" width="6" height="1" fill="#a86f4c"/><rect x="0" y="13" width="6" height="1" fill="#0f6f6c"/><rect x="6" y="13" width="4" height="1" fill="#a86f4c"/><rect x="10" y="13" width="6" height="1" fill="#0f6f6c"/><rect x="0" y="14" width="4" height="1" fill="#0f6f6c"/><rect x="4" y="14" width="8" height="1" fill="#efe3c2"/><rect x="12" y="14" width="4" height="1" fill="#0f6f6c"/><rect x="0" y="15" width="4" height="1" fill="#0f6f6c"/><rect x="4" y="15" width="8" height="1" fill="#efe3c2"/><rect x="12" y="15" width="4" height="1" fill="#0f6f6c"/></svg>
+            <div><h3>Manjunatha P</h3><span>CLASS: BUILDER + BREAKER</span></div>
+          </div>
+          <p class="about-text">Computer science undergraduate in my 7th semester, focused on cybersecurity, machine learning, and backend systems.</p>
+          <p class="about-text">I work with local model inference, authorization controls, network telemetry, REST APIs, and Docker-based deployment. I'm looking for internships and entry-level roles where I can keep building.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span>Tools in my hotbar</span><span>6 / 6 SLOTS</span></div>
+          <div class="inventory" role="group" aria-label="Tools in my hotbar">
+            <button class="slot" type="button" aria-pressed="true" data-desc="Languages: Python, C++, Bash, SQL, TypeScript."><i aria-hidden="true">1</i><b aria-hidden="true">&lt;/&gt;</b><span>Languages</span></button>
+            <button class="slot" type="button" aria-pressed="false" data-desc="Security and networking: Wireshark, Nmap, OWASP Top 10, prompt injection, network traffic analysis."><i aria-hidden="true">2</i><b aria-hidden="true">#!</b><span>Security</span></button>
+            <button class="slot" type="button" aria-pressed="false" data-desc="Backend and frontend: FastAPI, REST APIs, Next.js, React, Pytest."><i aria-hidden="true">3</i><b aria-hidden="true">{}</b><span>Backend + Web</span></button>
+            <button class="slot" type="button" aria-pressed="false" data-desc="ML and data: PyTorch, Hugging Face Transformers, Scikit-learn, Pandas, NumPy."><i aria-hidden="true">4</i><b aria-hidden="true">ML</b><span>ML + Data</span></button>
+            <button class="slot" type="button" aria-pressed="false" data-desc="Tools and databases: Linux, Docker, Git, GitHub Actions, Elasticsearch, PostgreSQL, MySQL, MongoDB."><i aria-hidden="true">5</i><b aria-hidden="true">&gt;_</b><span>Tools + DBs</span></button>
+            <button class="slot" type="button" aria-pressed="false" data-desc="Coursework: data structures, algorithms, OOP, DBMS, operating systems, computer networks, system design, machine learning."><i aria-hidden="true">6</i><b aria-hidden="true">B.E.</b><span>Coursework</span></button>
+          </div>
+          <p class="slot-info" id="slotInfo" aria-live="polite"></p>
+          <p class="slot-hint">Tap a slot, or press 1 to 6 on a keyboard.</p>
+        </div>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar" aria-hidden="true"><i></i><i></i><i></i><span>manjunatha@overworld: ~</span></div>
+        <div class="terminal-body">
+          <p><span class="prompt">$</span>whoami</p>
+          <p class="out">manjunatha p, cs undergraduate</p>
+          <p><span class="prompt">$</span>status</p>
+          <p class="out">7th semester · open to opportunities</p>
+          <p><span class="prompt">$</span>focus</p>
+          <p class="out">cybersecurity · machine learning · backend systems</p>
+          <p><span class="prompt">$</span><span class="cursor" aria-hidden="true"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quests" aria-labelledby="questsTitle">
+      <div class="section-title">
+        <div>
+          <div class="section-kicker">The quest log</div>
+          <h2 id="questsTitle">Progress so far<span class="dot">.</span></h2>
+        </div>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <div class="panel-title"><span>Education</span><span>newest first</span></div>
+          <ol class="timeline">
+            <li class="active">
+              <div class="quest-meta"><span class="tag">ACTIVE</span><span>2023 – 2027</span></div>
+              <h3>B.E. in Computer Science</h3>
+              <p>Maharaja Institute of Technology, Thandavapura</p>
+            </li>
+            <li>
+              <div class="quest-meta"><span class="tag">COMPLETE</span><span>2022 – 2023</span></div>
+              <h3>Pre-University, PCMB</h3>
+              <p>Government PU College, Mysore</p>
+            </li>
+          </ol>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span>Advancements</span><span id="advCount">5 / 5 unlocked</span></div>
+          <div class="adv-screen">
+            <div class="adv-tab"><svg class="adv-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-grass"/></svg><span>Manjunatha's World</span></div>
+            <div class="adv-tree" role="group" aria-label="Advancement tree">
+              <div class="adv" data-type="task" data-title="Welcome to the Overworld" data-icon="i-grass" data-desc="7th semester CSE student who builds, breaks, and understands systems. Open to opportunities."><button type="button" aria-label="Welcome to the Overworld, task" aria-pressed="false"><span class="adv-in"><svg class="adv-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-grass"/></svg></span></button></div>
+              <div class="adv" data-type="challenge" data-title="Diamonds! 250+ Problems" data-icon="i-diamond" data-desc="Solved 250+ data structures and algorithms problems on LeetCode."><button type="button" aria-label="Diamonds, 250 plus problems, challenge" aria-pressed="false"><span class="adv-in"><svg class="adv-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-diamond"/></svg></span></button></div>
+              <div class="adv" data-type="goal" data-title="Built Under Pressure" data-icon="i-brick" data-desc="Finalist at the HackBricks Hackathon with a functional prototype built in 24 hours."><button type="button" aria-label="Built Under Pressure, HackBricks finalist, goal" aria-pressed="false"><span class="adv-in"><svg class="adv-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-brick"/></svg></span></button></div>
+              <div class="adv" data-type="task" data-title="Master Builder" data-icon="i-table" data-desc="Independently built and deployed the official Hackmitten 3.0 website, including event and registration pages."><button type="button" aria-label="Master Builder, Hackmitten 3.0 website, task" aria-pressed="false"><span class="adv-in"><svg class="adv-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-table"/></svg></span></button></div>
+              <div class="adv" data-type="goal" data-title="Open Source Trader" data-icon="i-emerald" data-desc="Two pull requests merged upstream: Django Ninja docs (#1744) and the Blade PR template (#465)."><button type="button" aria-label="Open Source Trader, two merged pull requests, goal" aria-pressed="false"><span class="adv-in"><svg class="adv-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-emerald"/></svg></span></button></div>
+            </div>
+            <div class="adv-detail" id="advDetail" aria-live="polite">
+              <div class="adv-detail-head"><span id="advType">TASK</span><strong id="advTitle"></strong></div>
+              <p id="advDesc"></p>
+            </div>
+          </div>
+          <p class="panel-note">Tap a node to inspect it and replay the unlock.</p>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:24px">
+        <div class="panel-title"><span>Certifications · Enchanting table</span><span id="enchCount">0 / 7 enchanted</span></div>
+        <div class="ench">
+          <div class="ench-scene">
+            <canvas id="enchCanvas" width="160" height="120" role="img" aria-label="Pixel art enchanting table with a floating book and runes flying toward it"></canvas>
+            <p class="ench-info" id="enchInfo" aria-live="polite">Hover a certification, then tap it to enchant it.</p>
+          </div>
+          <div class="ench-slots" id="enchSlots" role="group" aria-label="Certifications"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contactTitle">
+      <div>
+        <div class="section-kicker">Multiplayer is better</div>
+        <h2 id="contactTitle">Got a world worth building?</h2>
+        <p>I'm a 7th semester student open to internships and entry-level roles in security, ML, and backend engineering. Send me a message and let's talk.</p>
+      </div>
+      <div class="contact-actions">
+        <code class="email-box" id="emailText"></code>
+        <button class="button" id="copyEmail" type="button">Copy email address</button>
+        <a class="text-link" id="emailLink" href="#">Open in your mail app</a>
+        <div class="social-row">
+          <a class="chip" data-link="github" href="#" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+          <a class="chip" data-link="linkedin" href="#" target="_blank" rel="noopener noreferrer"><svg class="ico" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+          <a class="chip" data-link="leetcode" href="#" target="_blank" rel="noopener noreferrer"><span class="lc" aria-hidden="true">LC</span>LeetCode</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="mcu-grass last" aria-hidden="true"></div>
+    <footer>
+      <span>© <span id="year"></span> Manjunatha P. Crafted with care, not a crafting recipe.</span>
+      <span>Unofficial Minecraft-inspired portfolio. <a data-link="github" href="#" target="_blank" rel="noopener noreferrer">GitHub</a> · <a data-link="linkedin" href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="#home">Back to top ↑</a></span>
+      <details class="how"><summary>How I built this</summary><p>Hand-written HTML, CSS and vanilla JavaScript. The world is a 320×336 canvas drawn pixel by pixel, with no game engine or image files. The GitHub calendar loads live from a public API.</p> Press <b>T</b> (or <b>/</b>) anywhere to open the command bar — try <b>/gamemode creative</b>, <b>/give diamond</b> or <b>/firework</b>. <b>F3</b> (or click the hero coordinates) toggles the debug screen.</details>
+    </footer>
+  </div>
+</main>
+
+<dialog id="projectDialog" aria-labelledby="dialogTitle">
+  <div class="dialog-top">
+    <span id="dialogCount">PROJECT INSPECTOR</span>
+    <button class="close-button" id="closeDialog" type="button" aria-label="Close project details">×</button>
+  </div>
+  <p class="dialog-kind" id="dialogKind"></p>
+  <h2 id="dialogTitle"></h2>
+  <p class="sub" id="dialogSub"></p>
+  <ul class="dialog-list" id="dialogList"></ul>
+  <dl class="dialog-facts">
+    <dt>Year</dt><dd id="dialogYear"></dd>
+    <dt>Crafted with</dt><dd id="dialogStack"></dd>
+  </dl>
+  <div class="dialog-nav">
+    <a class="button" id="dialogRepo" href="#" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+    <button class="button secondary" id="prevProject" type="button">← Previous</button>
+    <button class="button secondary" id="nextProject" type="button">Next →</button>
+    <button class="button" id="tryDemo" type="button">Try it live</button>
+    <button class="button secondary" id="backToWorld" type="button">Close</button>
+  </div>
+</dialog>
+
+<nav class="hotbar" aria-label="Quick navigation">
+  <a class="hb" href="#projects" data-sec="projects"><svg class="hb-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-table"/></svg><span>Craft</span></a>
+  <a class="hb" href="#workbench" data-sec="workbench"><svg class="hb-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-brick"/></svg><span>Bench</span></a>
+  <a class="hb" href="#about" data-sec="about"><svg class="hb-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-emerald"/></svg><span>Items</span></a>
+  <a class="hb" href="#quests" data-sec="quests"><svg class="hb-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-diamond"/></svg><span>Quests</span></a>
+  <a class="hb" href="#contact" data-sec="contact"><svg class="hb-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-chat"/></svg><span>Contact</span></a>
+</nav>
+
+<dialog id="roomDialog" class="room-dialog" aria-labelledby="roomTitle">
+  <div class="dialog-top">
+    <span>INSIDE THE CABIN</span>
+    <button class="close-button" id="closeRoom" type="button" aria-label="Leave the cabin">×</button>
+  </div>
+  <h2 id="roomTitle">Welcome in</h2>
+  <div class="room-stage">
+    <canvas id="roomCanvas" width="320" height="200" aria-hidden="true"></canvas>
+    <button class="hot" type="button" data-spot="shelf" aria-label="Bookshelf: certifications" style="left:3.5%;top:8%;width:26%;height:55%"></button>
+    <button class="hot" type="button" data-spot="desk" aria-label="Desk: what I am building" style="left:31%;top:32%;width:34%;height:31%"></button>
+    <button class="hot" type="button" data-spot="window" aria-label="Window: switch day and night" style="left:33.5%;top:7%;width:23%;height:25%"></button>
+    <button class="hot" type="button" data-spot="table" aria-label="Crafting table: projects" style="left:72%;top:38%;width:18%;height:25%"></button>
+    <button class="hot" type="button" data-spot="door" aria-label="Locked door: server room" style="left:91.25%;top:31%;width:7.5%;height:31%"></button>
+    <button class="hot" type="button" data-spot="chest" aria-label="Chest: contact details" style="left:70%;top:66%;width:17.5%;height:28%"></button>
+  </div>
+  <div class="room-info" id="roomInfo" aria-live="polite">
+    <strong id="roomInfoTitle"></strong>
+    <div id="roomInfoBody"></div>
+  </div>
+  <div class="dialog-nav"><button class="button secondary" id="leaveCabin" type="button">Leave the cabin</button></div>
+</dialog>
+
+<dialog id="demoDialog" class="room-dialog" aria-labelledby="demoTitle">
+  <div class="dialog-top"><span id="demoKind"></span><button class="close-button" id="closeDemo" type="button" aria-label="Close demo">×</button></div>
+  <h2 id="demoTitle"></h2>
+  <div id="demoBody"></div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas class="mcu-fx" id="mcuFx" aria-hidden="true"></canvas>
+<div class="mcu-vignette" id="mcuVignette" aria-hidden="true"></div>
+<div class="mcu-portal" id="mcuPortalFx" aria-hidden="true"></div>
+<div class="mcu-floaters" aria-hidden="true">
+  <div class="mcu-float" data-par="0.05" style="left:5.5%;top:19%"><svg viewBox="0 0 16 16"><use href="#i-grass"/></svg><i></i></div>
+  <div class="mcu-float" data-par="0.10" style="right:6.5%;top:15%"><svg viewBox="0 0 16 16"><use href="#i-diamond"/></svg><i></i></div>
+  <div class="mcu-float" data-par="0.07" style="left:7%;top:60%"><svg viewBox="0 0 16 16"><use href="#i-emerald"/></svg><i></i></div>
+  <div class="mcu-float" data-par="0.12" style="right:8%;top:55%"><svg viewBox="0 0 16 16"><use href="#i-brick"/></svg><i></i></div>
+</div>
+<div class="mcu-debug" id="mcuDebug" aria-hidden="true"></div>
+<div class="mcu-chat" id="mcuChat" hidden>
+  <div class="mcu-chat-log" id="mcuChatLog" aria-live="polite"></div>
+  <div class="mcu-chat-box"><input id="mcuChatInput" type="text" autocomplete="off" spellcheck="false" placeholder="Type a command... /help" aria-label="Chat and commands"></div>
+</div>
+<div class="mcu-death" id="mcuDeath" role="dialog" aria-modal="true" aria-labelledby="mcuDeathTitle">
+  <h2 id="mcuDeathTitle">You died!</h2>
+  <p id="mcuDeathScore">Score: 0</p>
+  <div class="mcu-death-actions">
+    <button class="mcu-mcbtn" id="mcuRespawn" type="button">Respawn</button>
+    <button class="mcu-mcbtn" id="mcuTitleScreen" type="button">Title screen</button>
+  </div>
+</div>
+
+
+<script src="script.js"></script>
+<script src="overdrive.js"></script>
+</body></html>
