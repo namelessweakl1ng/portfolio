@@ -898,10 +898,10 @@
           </div>
           <div class="project-body">
             <div class="project-meta">FULL STACK · 2026</div>
-            <h3>LUMEN V3</h3>
-            <p class="sub">Private metasearch engine</p>
-            <p class="blurb">A self-hosted app that queries public sources at once, then normalizes, deduplicates, and ranks results with explainable heuristics.</p>
-            <div class="project-footer"><span>Next.js / FastAPI / Python / Docker</span><span>Inspect ↗</span></div>
+            <h3>LUMEN</h3>
+            <p class="sub">Self-hosted household search</p>
+            <p class="blurb">Search the web from any device on your home Wi-Fi. See which tracking tags were removed, and choose which sites to prefer or block on each device.</p>
+            <div class="project-footer"><span>Next.js / TypeScript / SearXNG / Docker</span><span>Inspect ↗</span></div>
           </div>
         </button>
       </div>
@@ -1307,14 +1307,15 @@
       ]
     },
     {
-      title: "LUMEN V3",
+      title: "LUMEN",
       kind: "FULL STACK",
-      sub: "Private metasearch engine",
+      sub: "Self-hosted household search",
       year: "2026",
-      stack: "Next.js · FastAPI · Python · Docker",
+      stack: "Next.js · TypeScript · SearXNG · Docker",
+      repo: "https://github.com/namelessweakl1ng/LUMEN",
       points: [
-        "Built a self-hosted metasearch application that queries public sources concurrently, then normalizes, deduplicates, and ranks results with explainable heuristics.",
-        "Implemented a signed same-origin API proxy, bounded requests, caching, and browser-local research collections and saved items."
+        "Built a Next.js and TypeScript web app for home Wi-Fi, backed by SearXNG running in Docker. LUMEN keeps no server-side search history or result cache.",
+        "Added link previews that show which tracking parameters were removed, plus per-device controls for preferring or blocking domains."
       ]
     }
   ];
@@ -1322,9 +1323,11 @@
   /* Stack map: only technologies named in each project's own stack line */
   const matrixCols = ["KJNLAE", "TRAPSIG", "LUMEN"];
   const matrixRows = [
-    ["FastAPI", [1, 1, 1]],
+    ["FastAPI", [1, 1, 0]],
     ["React / Next.js", [1, 1, 1]],
     ["Docker", [0, 1, 1]],
+    ["TypeScript", [0, 0, 1]],
+    ["SearXNG", [0, 0, 1]],
     ["PyTorch / DistilBERT", [1, 0, 0]],
     ["ELK Stack", [0, 1, 0]],
     ["Raspberry Pi", [0, 1, 0]]
@@ -1367,7 +1370,7 @@
     $("dialogSub").textContent = p.sub;
     $("dialogYear").textContent = p.year;
     $("dialogStack").textContent = p.stack;
-    $("dialogRepo").href = LINKS.github;
+    $("dialogRepo").href = p.repo || LINKS.github;
     $("dialogList").replaceChildren(...p.points.map(text => {
       const li = document.createElement("li");
       li.textContent = text;
@@ -2531,7 +2534,7 @@
       go.type = "button";
       go.addEventListener("click", () => { roomDialog.close(); goTo("projects"); });
       row.appendChild(go);
-      setInfo("Crafting Table · Projects", [el("p", "KJNLAE, TRAPSIG and LUMEN V3 were all crafted at this table."), row]);
+      setInfo("Crafting Table · Projects", [el("p", "KJNLAE, TRAPSIG and LUMEN were all crafted at this table."), row]);
     } else if (key === "chest") {
       chestOpen = !chestOpen;
       if (!chestOpen) { setInfo("Chest · Closed", [el("p", "Tap the chest again to open it.")]); return; }
@@ -2721,9 +2724,9 @@
       note.textContent = raw + " raw hits, " + (raw - best.size) + " duplicates removed, ranked by explainable heuristics.";
     };
     q.addEventListener("input", run); const form = el("div", "", "demo-form"); form.append(q);
-    body.append(el("p", "A tiny version of LUMEN V3: queries are scored, de-duplicated and ranked, and you can see why."), form, note, list);
+    body.append(el("p", "This earlier LUMEN prototype ranks and deduplicates results from a fixed sample corpus. It shows how each result scored without running a live search."), form, note, list);
   }
-  const DEMOS = [["PROMPT-INJECTION GATE", "Fool the guard", demoGuard], ["HONEYPOT TERMINAL", "Break into the Pi", demoHoneypot], ["SEARCH CHEST", "Search the chest", demoSearch]];
+  const DEMOS = [["PROMPT-INJECTION GATE", "Fool the guard", demoGuard], ["HONEYPOT TERMINAL", "Break into the Pi", demoHoneypot], ["EARLIER RANKING PROTOTYPE", "Search the chest", demoSearch]];
   function openDemo(i) {
     const d = DEMOS[i]; $("demoKind").textContent = d[0]; $("demoTitle").textContent = d[1]; $("demoBody").replaceChildren();
     d[2]($("demoBody"));
