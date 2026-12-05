@@ -1,9 +1,11 @@
-<!doctype html><html><head><meta charset=utf8><link rel="icon" type="image/svg+xml" href="/favicon.svg"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Explore Manjunatha P’s security, machine learning, and backend projects through an interactive pixel world.">
 <title>Manjunatha P</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Pixelify+Sans:wght@500;700&display=swap">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <style>
   /* Layout: sticky header, hero with a pixel world you can click, a chest of three projects,
      a workbench (open source + stack map), the player card (hotbar + terminal),
@@ -11,22 +13,22 @@
      Day and night restyle the whole page through the tokens below. */
   :root {
     /* Day */
-    --bg: #e6f2dc;
-    --panel: #f6fbef;
-    --panel-2: #d9ebca;
-    --inset: #eaf4df;
-    --line: #9ab887;
-    --line-2: #7f9f6b;
-    --text: #1b2916;
-    --muted: #43563b;
-    --faint: #586b4e;
-    --green: #2a6614;
+    --bg: #f6f3e9;
+    --panel: #fffcf4;
+    --panel-2: #e9e9db;
+    --inset: #f0efe5;
+    --line: #c9c9b9;
+    --line-2: #93998a;
+    --text: #182d29;
+    --muted: #405550;
+    --faint: #53635e;
+    --green: #206452;
     --gold: #7a5200;
-    --btn: #72b83c;
-    --btn-line: #3f7a1f;
+    --btn: #e4ee84;
+    --btn-line: #405548;
     --ink: #0f1f08;
     --shadow: #2b3d22;
-    --header-bg: #e6f2ddee;
+    --header-bg: #f6f3e9fa;
     --grid-line: #8fae7c55;
     --frame: #bfd6ac;
     --frame-line: #6f8f5c;
@@ -45,8 +47,9 @@
     --cell-on: #4d9a25;
     --gold-fill: #e3b93f;
     --gold-line: #9a7414;
-    --display: "Pixelify Sans", "Courier New", monospace;
-    --body: "IBM Plex Mono", "Courier New", monospace;
+    --display: system-ui, sans-serif;
+    --mono: ui-monospace, "Courier New", monospace;
+    --body: system-ui, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
@@ -125,6 +128,7 @@
     --gold-line: #76673e;
   }
 
+  [hidden]:not([hidden="until-found"]) { display: none !important; }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 110px; }
   body {
@@ -253,7 +257,6 @@
   .button:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--shadow); }
   .button:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow); }
   .button.secondary { background: var(--panel-2); color: var(--text); border-color: var(--line-2); }
-  .coordinates { display: flex; gap: 8px 18px; flex-wrap: wrap; color: var(--faint); font-size: 12px; letter-spacing: .04em; }
 
   .world {
     position: relative;
@@ -272,20 +275,7 @@
   .scene-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px 4px 2px; font-size: 12px; color: var(--frame-text); }
   .mini-button { min-height: 36px; padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--gold); background: var(--panel); border: 2px solid var(--gold-line); }
   .mini-button:hover { background: var(--panel-2); }
-  .world-note {
-    position: absolute;
-    top: -20px;
-    right: -14px;
-    padding: 9px 14px;
-    color: var(--gold);
-    background: var(--panel);
-    border: 2px solid var(--gold-line);
-    box-shadow: 4px 4px 0 var(--shadow);
-    font-size: 12px;
-    font-weight: 600;
-    transform: rotate(4deg);
-    animation: float 5s ease-in-out infinite;
-  }
+
 
   .ticker { padding: 18px 0; display: flex; justify-content: space-between; gap: 12px 20px; flex-wrap: wrap; border-block: 1px solid var(--line); color: var(--muted); font-size: 13px; letter-spacing: .05em; }
   .ticker b { color: var(--green); margin-right: 8px; }
@@ -306,7 +296,6 @@
   .art-three { background: var(--art-3); }
   .project-art svg { width: 92px; height: 92px; filter: drop-shadow(8px 10px 0 #0003); transition: transform .25s; }
   .project:hover svg { transform: translateY(-5px) rotate(-6deg); }
-  .slot-label { position: absolute; left: 12px; top: 10px; color: #1b2916; background: #ffffffb0; padding: 0 6px; font-size: 12px; font-weight: 600; }
   .project-body { padding: 20px; display: flex; flex-direction: column; flex: 1; min-width: 0; }
   .project-meta { font-size: 12px; color: var(--green); letter-spacing: .08em; font-weight: 600; }
   .project h3 { font-family: var(--display); font-size: 25px; line-height: 1.2; margin: 8px 0 4px; font-weight: 700; overflow-wrap: anywhere; }
@@ -447,8 +436,6 @@
   footer a { color: var(--muted); text-decoration: underline; text-underline-offset: 4px; }
   footer a:hover { color: var(--green); }
 
-  .reveal { animation: enter .7s ease both; }
-  .reveal-delay { animation-delay: .15s; }
 
   dialog { width: min(560px, calc(100% - 32px)); background: var(--panel); color: var(--text); border: 3px solid var(--line-2); padding: 28px; box-shadow: 10px 10px 0 var(--shadow); max-height: 85vh; overflow: auto; }
   dialog::backdrop { background: #050b06d8; backdrop-filter: blur(5px); }
@@ -610,8 +597,6 @@
   }
 
   @keyframes blink { 50% { opacity: .4; } }
-  @keyframes float { 50% { transform: translateY(-7px) rotate(2deg); } }
-  @keyframes enter { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 
   @media (max-width: 960px) {
     .hero { gap: 36px; }
@@ -643,7 +628,6 @@
     h1 { font-size: clamp(30px, 8.6vw, 38px); margin: 18px 0; }
     .hero-copy > p { font-size: 14px; line-height: 1.75; }
     .button { flex: 1 1 150px; }
-    .world-note { top: auto; bottom: -16px; right: 10px; padding: 6px 10px; font-size: 11px; }
     .world { margin-bottom: 20px; }
     .scene-controls { padding-top: 12px; }
     .mini-button { min-height: 44px; }
@@ -713,15 +697,7 @@
   .room-info .mini-button { color: #ffff55; background: #2a1a4a; border-color: #6b4fb0; }
   .room-info a { color: #6be9ff; text-decoration: underline; text-underline-offset: 3px; font-size: 13px; }
 
-  /* Extras: loader, commands, demos, death screen, redstone matrix, enchanted certs */
-  #loader { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #3d2c20 repeating-conic-gradient(#4a3526 0 25%, #3d2c20 0 50%) 0 0 / 32px 32px; color: #fff; transition: opacity .4s; }
-  #loader.hide { opacity: 0; pointer-events: none; }
-  .loader-box { width: min(360px, calc(100% - 40px)); text-align: center; font-family: var(--display); }
-  .loader-title { font-size: 22px; }
-  .loader-bar { height: 10px; margin: 14px 0; background: #000a; border: 2px solid #000; }
-  .loader-bar i { display: block; height: 100%; width: 0; background: #8fe04a; animation: load 1.3s steps(12) forwards; }
-  #loaderTip { margin: 0; font: 13px/1.5 var(--body); color: #e9dfcf; }
-  @keyframes load { to { width: 100%; } }
+  /* Extras: commands, demos, death screen, redstone matrix, enchanted certs */
   .matrix .c.on { background: #b3261e; border-color: #7a1610; color: #fff; box-shadow: 0 0 10px #ff3b2f66; }
   .how { max-width: 52ch; font-size: 12px; color: var(--muted); }
   .how summary { cursor: pointer; color: var(--green); font-weight: 600; }
@@ -757,9 +733,69 @@
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
+  /* Field guide typography and framing */
+  .bg-grid { background: radial-gradient(circle, var(--line) .7px, transparent .9px) 0 0 / 16px 16px; opacity: .46; }
+  header { top: 0; padding-top: env(safe-area-inset-top, 0px); backdrop-filter: none; }
+  .brand { letter-spacing: -.055em; }
+  .grass-logo { transform: none; box-shadow: 2px 2px 0 var(--text); }
+  .world-toggle, .mini-button { min-height: 44px; }
+  .world-toggle { border-radius: 6px; border-width: 1px; color: var(--text); }
+  .xp { height: 2px; background: transparent; }
+  .xp i { background: var(--green); }
+  .hero { grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr); gap: clamp(32px, 6vw, 92px); padding-block: clamp(36px, 5vw, 78px); }
+  .hero-copy > p { max-width: 44ch; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.55; }
+  .hero-copy strong { color: var(--text); }
+  .eyebrow, .section-kicker, .project-meta, .scene-hud, .world-top span:last-child, .ticker, .terminal-body { font-family: var(--mono); }
+  .eyebrow { font-size: 11px; letter-spacing: .12em; }
+  .status { border-radius: 50%; animation: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 14%, transparent); }
+  h1 { font-size: clamp(64px, 7.9vw, 112px); letter-spacing: -.08em; line-height: .95; margin: .25em 0; text-shadow: none; }
+  h1 em { font-family: Georgia, serif; font-weight: 400; font-style: italic; letter-spacing: -.065em; }
+  .actions { margin: 28px 0 0; }
+  .actions .button { flex: none; border-radius: 4px; border: 1px solid var(--text); box-shadow: 3px 3px 0 var(--text); }
+  .actions .secondary { background: var(--panel); }
+  .world { justify-self: end; width: 100%; max-width: 405px; margin: 0; padding: 12px; color: #ecf1db; background: #173932; border: 1px solid #112923; border-radius: 12px; box-shadow: 6px 6px 0 var(--line); transform: none; }
+  .world-top { color: inherit; min-height: 32px; padding: 0 2px 9px; font-size: 15px; letter-spacing: -.015em; font-weight: 650; }
+  .world-top span:last-child { display: inline-flex; align-items: center; gap: 6px; color: #e4ee84; font-size: 10px; letter-spacing: .1em; }
+  .world-top i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+  .scene { border: 1px solid #101f19; border-radius: 4px; }
+  .scene-controls { color: #e2eadb; padding: 9px 0 0; font-size: 13px; gap: 6px; }
+  .scene-controls .mini-button { color: #e4ee84; background: transparent; border: 1px solid #698279; border-radius: 4px; }
+  .ticker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; background: var(--panel); padding: 16px 0; letter-spacing: 0; }
+  .ticker span { display: flex; align-items: center; gap: 12px; padding: 0 16px; font-size: 12px; line-height: 1.35; }
+  .ticker span + span { border-left: 1px solid var(--line); }
+  .ticker b { font: 600 clamp(24px, 3vw, 40px)/1 var(--display); letter-spacing: -.06em; margin: 0; }
+  h2 { letter-spacing: -.045em; font-size: clamp(30px, 4vw, 54px); line-height: 1.05; }
+  .section-kicker { font-size: 11px; letter-spacing: .14em; }
+  .project, .panel, .github-calendar { border: 1px solid var(--line); box-shadow: none; border-radius: 8px; }
+  .project { overflow: hidden; }
+  .project-art { width: 100%; isolation: isolate; background: #c4dbac; }
+  .art-two { background: #a9d9d2; }
+  .art-three { background: #d5c4e5; }
+  .project-art::before { mask-image: none; background-image: linear-gradient(#23403914 1px, transparent 1px), linear-gradient(90deg, #23403914 1px, transparent 1px); background-size: 16px 16px; }
+  .project-art::after { content: ""; position: absolute; z-index: -1; width: 114px; height: 114px; border: 1px dashed #20352f55; border-radius: 50%; outline: 1px solid #20352f22; outline-offset: 12px; }
+  .project h3 { font-size: 29px; letter-spacing: -.045em; }
+  .project .sub { font-size: 16px; }
+  .project p.blurb { font-size: 15px; line-height: 1.5; }
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .hotbar { background: #173932; border: none; box-shadow: none; }
+    .hb { background: transparent; border: 1px solid transparent; border-radius: 6px; box-shadow: none; }
+    .hb[aria-current="true"] { background: #315448; border-color: #96b797; box-shadow: none; }
+  }
+  @media (max-width: 680px) {
+    .hero { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+    .world { justify-self: center; }
+    h1 { font-size: clamp(60px, 13.8vw, 88px); }
+    .actions { gap: 12px; margin-top: 20px; }
+    .actions .button { padding-inline: 14px; }
+    .ticker span { align-items: flex-start; flex-direction: column; gap: 7px; padding: 0 9px; font-size: 11px; }
+    .ticker b { font-size: 26px; }
+    .world-toggle { padding-inline: 10px; }
+    .demo-form input, .demo-form textarea { font-size: 16px; }
+  }
 </style>
-
-<div id="loader" role="status" aria-live="polite"><div class="loader-box"><div class="loader-title">Loading terrain...</div><div class="loader-bar"><i></i></div><p id="loaderTip"></p></div></div>
+</head>
+<body>
 <div class="bg-grid" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
@@ -780,7 +816,7 @@
       <span>manjunatha<b>.p</b></span>
     </a>
     <div class="links">
-      <a class="nav-link" href="#projects">Creations</a>
+      <a class="nav-link" href="#projects">Projects</a>
       <a class="nav-link" href="#workbench">Workbench</a>
       <a class="nav-link" href="#about">Inventory</a>
       <a class="nav-link" href="#quests">Quests</a>
@@ -795,56 +831,49 @@
 <main id="home">
   <div class="wrap">
     <div class="hero">
-      <div class="hero-copy reveal">
-        <div class="eyebrow"><span class="status"></span> 7th sem CSE · Open to opportunities</div>
-        <h1>Building systems.<br>Breaking <em>systems</em>.<br>Understanding systems.</h1>
-        <p>I'm Manjunatha, a computer science undergraduate building security-focused applications, ML-assisted detection systems, and backend services. Welcome to my corner of the Overworld.</p>
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="status"></span> Open to opportunities</div>
+        <h1>Systems in<br><em>the wild.</em></h1>
+        <p>I’m <strong>Manjunatha P</strong>, a computer science student in Mysore. I build tools that spot prompt injection, trace network intrusions, and make search more private.</p>
         <div class="actions">
-          <a class="button" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
           <a class="button secondary" href="#contact">Get in touch</a>
-        </div>
-        <div class="coordinates">
-          <span>LOC: MYSORE, KARNATAKA</span>
-          <span>BIOME: CYBERSECURITY</span>
         </div>
       </div>
 
-      <div class="world reveal reveal-delay">
+      <div class="world">
         <div class="world-top">
-          <span>MY_LITTLE_WORLD.exe</span>
-          <span>● LIVE</span>
+          <span>The Overworld</span>
+          <span><i aria-hidden="true"></i> PLAYABLE</span>
         </div>
         <div class="scene" id="scene">
           <canvas id="worldCanvas" width="320" height="336" role="img" aria-label="Animated Minecraft-inspired pixel world with a daylight bee, torchlit zombie-villager cave, and a Creeper chasing the explorer, causing a brief damage flash before the ground regenerates"></canvas>
           <div class="scene-hud" id="sceneHud">OVERWORLD / DAY 01</div>
         </div>
         <div class="scene-controls">
-          <span>Tap to walk, meet the mobs, enter the cabin or step through the portal. Watch out for Creepers!</span>
+          <span>Tap the terrain to explore.</span>
           <button class="mini-button" id="visitCabin" type="button">Visit the cabin</button>
         </div>
-        <div class="world-note">✦ Built in creative mode</div>
       </div>
     </div>
 
     <div class="ticker" aria-label="Highlights">
-      <span><b>B.E.</b> COMPUTER SCIENCE, 2023–2027</span>
-      <span><b>250+</b> LEETCODE PROBLEMS</span>
-      <span><b>2</b> MERGED OPEN SOURCE PRS</span>
+      <span><b>B.E.</b> Computer science · 2023–27</span>
+      <span><b>250+</b> LeetCode problems solved</span>
+      <span><b>2</b> Open source PRs merged</span>
     </div>
 
     <section id="projects" aria-labelledby="projectsTitle">
       <div class="section-title">
         <div>
-          <div class="section-kicker">The crafting table</div>
-          <h2 id="projectsTitle">Selected creations<span class="dot">.</span></h2>
+          <div class="section-kicker">Project field guide</div>
+          <h2 id="projectsTitle">Selected work<span class="dot">.</span></h2>
         </div>
-        <span>3 items in this chest</span>
       </div>
 
       <div class="projects">
         <button class="project" type="button" data-project="0" aria-haspopup="dialog">
           <div class="project-art art-three">
-            <span class="slot-label">ITEM_001</span>
             <svg viewBox="0 0 64 64" aria-hidden="true" shape-rendering="crispEdges">
               <path fill="#594270" d="M14 4h36v56H14z"/>
               <path fill="#34283d" d="M18 8h28v48H18z"/>
@@ -865,7 +894,6 @@
 
         <button class="project" type="button" data-project="1" aria-haspopup="dialog">
           <div class="project-art art-two">
-            <span class="slot-label">ITEM_002</span>
             <svg viewBox="0 0 64 64" aria-hidden="true" shape-rendering="crispEdges">
               <path fill="#507b99" d="M18 8h28v8h8v22h-8v8h-8v8H26v-8h-8v-8h-8V16h8z"/>
               <path fill="#86e4df" d="M20 10h24v8h8v16h-8v8h-8v8h-8v-8h-8v-8h-8V18h8z"/>
@@ -885,7 +913,6 @@
 
         <button class="project" type="button" data-project="2" aria-haspopup="dialog">
           <div class="project-art">
-            <span class="slot-label">ITEM_003</span>
             <svg viewBox="0 0 64 64" aria-hidden="true" shape-rendering="crispEdges">
               <path fill="#53794b" d="M8 16h48v36H8z"/>
               <path fill="#83bc63" d="M8 12h48v10H8z"/>
@@ -1110,9 +1137,9 @@
 </dialog>
 
 <nav class="hotbar" aria-label="Quick navigation">
-  <a class="hb" href="#projects" data-sec="projects"><svg class="hb-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-table"/></svg><span>Craft</span></a>
-  <a class="hb" href="#workbench" data-sec="workbench"><svg class="hb-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-brick"/></svg><span>Bench</span></a>
-  <a class="hb" href="#about" data-sec="about"><svg class="hb-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-emerald"/></svg><span>Items</span></a>
+  <a class="hb" href="#projects" data-sec="projects"><svg class="hb-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-table"/></svg><span>Projects</span></a>
+  <a class="hb" href="#workbench" data-sec="workbench"><svg class="hb-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-brick"/></svg><span>Workbench</span></a>
+  <a class="hb" href="#about" data-sec="about"><svg class="hb-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-emerald"/></svg><span>Inventory</span></a>
   <a class="hb" href="#quests" data-sec="quests"><svg class="hb-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-diamond"/></svg><span>Quests</span></a>
   <a class="hb" href="#contact" data-sec="contact"><svg class="hb-ico" viewBox="0 0 16 16" aria-hidden="true"><use href="#i-chat"/></svg><span>Contact</span></a>
 </nav>
@@ -1277,8 +1304,19 @@
     }
   }
   $("githubRetry").addEventListener("click",loadGithubActivity);
-  loadGithubActivity();
-  const refreshGithubActivity=()=>{if(!document.hidden && githubActivityDate!==githubDayKey(new Date()))loadGithubActivity();};
+  let calendarNearby = false;
+  const refreshGithubActivity = () => {
+    if (calendarNearby && !document.hidden && githubActivityDate !== githubDayKey(new Date())) loadGithubActivity();
+  };
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      calendarNearby = entry.isIntersecting;
+      refreshGithubActivity();
+    }, { rootMargin: "200px" }).observe($("githubActivity"));
+  } else {
+    calendarNearby = true;
+    refreshGithubActivity();
+  }
   addEventListener("focus",refreshGithubActivity);
   document.addEventListener("visibilitychange",refreshGithubActivity);
   setInterval(refreshGithubActivity,60*60*1000);
@@ -2597,17 +2635,6 @@
 
   /* Loader, sound, commands, death screen and the project demos */
   let creative = false, weather = "auto", audioOn = false, actx = null;
-  const TIPS = ["Manjunatha has solved 250+ LeetCode problems.", "Open to internships in security, ML and backend.", "Never stand next to a Creeper. Or an unreviewed pull request.", "Two merged open source PRs: Django Ninja and Blade."];
-  (function loader() {
-    const box = $("loader");
-    $("loaderTip").textContent = "Tip: " + TIPS[Math.floor(Math.random() * TIPS.length)];
-    let seen = false;
-    try { seen = sessionStorage.getItem("loaded") === "1"; sessionStorage.setItem("loaded", "1"); } catch (e) { /* no storage */ }
-    const done = () => { box.classList.add("hide"); setTimeout(() => box.remove(), 500); };
-    if (seen || motion.matches) { box.remove(); return; }
-    box.addEventListener("click", done);
-    setTimeout(done, 1500);
-  })();
   function beep(f1, f2, dur, type, vol) {
     const o = actx.createOscillator(), g = actx.createGain(), n = actx.currentTime;
     o.type = type || "square"; o.frequency.setValueAtTime(f1, n); o.frequency.exponentialRampToValueAtTime(Math.max(20, f2), n + dur);
